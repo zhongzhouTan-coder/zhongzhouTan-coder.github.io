@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    actor Client
+    participant R as Router
+    participant P as Policy and registry
+    participant S as vLLM server at base URL
+    participant E as DP engine rank r
+
+    Client->>R: POST /v1/chat/completions
+    R->>R: Parse request and resolve model
+    R->>P: Select among pseudo-workers base@0 through base@N-1
+    P-->>R: Index of base@r
+    R->>R: extract_dp_rank base@r to base and r
+    R->>S: POST base/v1/chat/completions with X-data-parallel-rank r
+    S->>E: Worker-side dispatch to engine r
+    E-->>S: Generated tokens
+    S-->>R: JSON body or SSE stream
+    R-->>Client: Response
+    R->>P: Release in-flight load for base@r

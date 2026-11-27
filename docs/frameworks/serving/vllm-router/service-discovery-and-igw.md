@@ -218,6 +218,7 @@ the source of per-request P/D candidates.
 | Kubernetes discovery, no IGW | The concrete regular or P/D router receives pod-backed workers |
 | IGW, no discovery | `RouterManager` accepts typed workers through `/workers` |
 | IGW plus regular Kubernetes discovery | Kubernetes calls generic `add_worker()` on `RouterManager`; model information is queried from the worker |
+| IGW plus regular Kubernetes discovery with `--intra-node-data-parallel-size > 1` | Not supported: discovery registers one plain `BasicWorker` per pod and never expands DP ranks; the child regular router still expects `base@rank` and can fail dispatch |
 | IGW plus P/D Kubernetes discovery | Unsupported by the current add path: the watcher requires a direct `VllmPDRouter` downcast, but the top-level router is `RouterManager` |
 | vLLM ZMQ P/D discovery, no IGW | `VllmPDRouter` owns the live P/D service registry |
 | IGW plus `--vllm-discovery-address` | The IGW startup branch constructs an empty P/D child without that discovery address |
@@ -226,6 +227,30 @@ the source of per-request P/D candidates.
 > questions. Kubernetes supplies pod addresses and roles. vLLM-native P/D
 > discovery additionally supplies the coordination addresses and transfer
 > dimensions expected by the P/D connector path.
+
+### DP-aware routing is single-router only
+
+`RouterManager` has no data-parallel expansion path.
+<a class="code-link" href="../../../../external-repos/router/src/routers/router_manager.rs#L155" data-code-repo="router-aaad26899d00" data-code-path="src/routers/router_manager.rs" data-code-line="155" data-code-end-line="205"><code>RouterManager::add_worker()</code></a>
+builds one `BasicWorker` from the supplied URL and registers it directly.
+Kubernetes discovery reaches that method through
+<a class="code-link" href="../../../../external-repos/router/src/service_discovery.rs#L489" data-code-repo="router-aaad26899d00" data-code-path="src/service_discovery.rs" data-code-line="489" data-code-end-line="497"><code>router.add_worker()</code></a>,
+so a discovered pod never becomes `base@0..base@N-1`.
+
+The child regular router is still constructed with the configured
+<a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L661" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="661" data-code-end-line="661"><code>intra_node_data_parallel_size</code></a>.
+When that value is greater than one,
+<a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L1992" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="1992" data-code-end-line="2001"><code>Router::send_typed_request()</code></a>
+calls `extract_dp_rank()` and returns 500 when the registered URL has no
+`@rank` suffix. The result is not merely "DP is ignored": regular inference can
+fail after discovery registers a plain pod URL.
+
+Without IGW, the top-level router is the concrete `Router`, whose
+<a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L2340" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="2340" data-code-end-line="2380"><code>add_worker()</code></a>
+expands the URL into DP pseudo-workers. That is why the config comment
+"compatible with service discovery" holds for single-router mode but not for
+IGW. The DP routing tests also keep
+<a class="code-link" href="../../../../external-repos/router/tests/rust/test_dp_routing.rs#L250" data-code-repo="router-aaad26899d00" data-code-path="tests/rust/test_dp_routing.rs" data-code-line="250" data-code-end-line="280"><code>enable_igw: false</code></a>.
 
 ## Failure and Operational Boundaries
 
@@ -238,6 +263,7 @@ the source of per-request P/D candidates.
 | Worker model query fails in IGW | Worker model is recorded as `unknown` |
 | IGW request has no model or matching worker | Manager selection falls back to registered routers or returns not found |
 | P/D Kubernetes discovery behind IGW | Add/remove cannot downcast to `VllmPDRouter` |
+| IGW plus service discovery with DP > 1 | Pods are registered as plain workers; the child router's DP dispatch expects `@rank` and can return 500 |
 | P/D worker stops sending ZMQ registrations | Its service-registry entry expires |
 | Cross-router cost or priority routing | Header values are parsed but not yet included in the selection score |
 
@@ -245,7 +271,9 @@ the source of per-request P/D candidates.
 
 This page covers router control-plane topology only. Return to the
 [vLLM Router repository overview](index.md) for regular and P/D request
-round trips. Use the
+round trips. Use
+[vLLM Router: Data-Parallel-Aware Routing](dp-aware-routing.md) for the
+rank-level topology and its single-router scope. Use the
 [vLLM P/D deployment path](../vllm/prefill-decode-disaggregated-deployment/index.md)
 for worker-side KV transfer.
 

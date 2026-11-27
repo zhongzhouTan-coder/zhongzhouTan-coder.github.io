@@ -836,7 +836,8 @@
         "docs/frameworks/serving/vllm/vllm-context-parallelism.md",
         "docs/frameworks/serving/vllm/dcp-attention/index.md",
         "docs/frameworks/serving/vllm-ascend/glm-5.2-inference-path.md",
-        "docs/frameworks/serving/vllm/glm-5.1-expert-parallel/index.md"
+        "docs/frameworks/serving/vllm/glm-5.1-expert-parallel/index.md",
+        "docs/frameworks/serving/vllm-router/dp-aware-routing.md"
       ],
       "status": "ingested",
       "topic_path": "serving/vllm"
@@ -2521,7 +2522,8 @@
       "derived_path": "derived/repo-analysis/frameworks/serving/vllm-router/router/aaad26899d0052cb62c0998346380db80d54d24a/",
       "docs_paths": [
         "docs/frameworks/serving/vllm-router/index.md",
-        "docs/frameworks/serving/vllm-router/service-discovery-and-igw.md"
+        "docs/frameworks/serving/vllm-router/service-discovery-and-igw.md",
+        "docs/frameworks/serving/vllm-router/dp-aware-routing.md"
       ],
       "status": "ingested"
     },

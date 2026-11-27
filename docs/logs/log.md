@@ -505,3 +505,9 @@ updated: 2026-11-26
 ## 2026-11-26
 
 - Added [DeepSeek-V4.1-Flash HiSparse on SM120: Compatibility Boundary](../frameworks/serving/vllm/deepseek/v4.1-hisparse-sm120/index.md) at medium confidence, backed by vLLM `02aa10539f15` (the 1017 snapshot) and `9e8b3fb83ed4`. The static reading separates the generic sparse-MLA HiSparse binding from V4.1's own DSA attention layer, records the SM120 backend's later `supports_hisparse()` rejection, and notes that upstream HiSparse already existed at the 1017 pin.
+
+## 2026-11-27
+
+- Added [vLLM Router: Data-Parallel-Aware Routing](../frameworks/serving/vllm-router/dp-aware-routing.md) at medium confidence, pinned to vLLM Router `aaad26899d0052cb62c0998346380db80d54d24a`. Documented the `base@rank` pseudo-worker expansion, `X-data-parallel-rank` dispatch, per-endpoint DP discovery, P/D `remote_dp_rank` and Mooncake engine-id handoff, and the rank-level versus base-level health and load signals.
+- Extended the DP-aware routing page with the vLLM-side header contract from vLLM `a0c092ee72c0`: `_get_data_parallel_rank()` parsing, chat/completion pass-through, `InputProcessor` rank validation, and `DPLBAsyncMPClient.get_core_engine_for_request()` engine selection. Added cross-repository evidence rows and manifest links.
+- Documented that DP-aware routing is single-router only in this revision: IGW's `RouterManager::add_worker()` registers plain workers without rank expansion, so `--enable-igw` plus service discovery with `--intra-node-data-parallel-size > 1` does not create DP pseudo-workers and can fail the child router's `@rank` dispatch. Updated the IGW composition matrix, the DP failure boundaries, and the shared evidence map.

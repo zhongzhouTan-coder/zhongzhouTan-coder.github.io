@@ -79,6 +79,20 @@ Consuming page: `docs/frameworks/serving/vllm/dcp-attention/index.md`
 | `docs/frameworks/serving/vllm/dcp-attention/index.md` | dcp-ag-ar | `vllm/v1/attention/ops/common.py` | `cp_lse_ag_out_ar` | 238 | 261 |
 | `docs/frameworks/serving/vllm/dcp-attention/index.md` | dcp-a2a | `vllm/v1/attention/ops/dcp_alltoall.py` | `dcp_a2a_lse_reduce` | 392 | 460 |
 
+## DP-aware header consumption
+
+Consuming page: `docs/frameworks/serving/vllm-router/dp-aware-routing.md`
+
+| Docs page | Finding | File | Symbol | Start | End |
+|---|---|---|---|---:|---:|
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-header-read | `vllm/entrypoints/generate/base/serving.py` | `_get_data_parallel_rank` | 204 | 214 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-header-chat | `vllm/entrypoints/openai/chat_completion/serving.py` | `OpenAIServingChat._create_chat_completion` | 291 | 291 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-header-chat-pass | `vllm/entrypoints/openai/chat_completion/serving.py` | `OpenAIServingChat._create_chat_completion` | 370 | 370 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-header-completion | `vllm/entrypoints/openai/completion/serving.py` | `OpenAIServingCompletion._create_completion` | 157 | 157 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-header-completion-pass | `vllm/entrypoints/openai/completion/serving.py` | `OpenAIServingCompletion._create_completion` | 214 | 214 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-rank-validate | `vllm/v1/engine/input_processor.py` | `InputProcessor.process_inputs` | 264 | 268 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-engine-select | `vllm/v1/engine/core_client.py` | `DPLBAsyncMPClient.get_core_engine_for_request` | 1468 | 1515 |
+
 ## Reproduction Commands
 
 Record exact read-only search or counting commands here when the docs make

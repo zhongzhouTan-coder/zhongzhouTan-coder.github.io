@@ -78,6 +78,15 @@ Read [vLLM Router: Service Discovery and IGW Code Path](service-discovery-and-ig
 for their startup order, ownership boundaries, worker-registration flows,
 composition matrix, and current P/D limitations.
 
+## Data-Parallel-Aware Routing
+
+With `--intra-node-data-parallel-size N`, the router expands each worker URL
+into `N` pseudo-workers named `base@0..base@N-1`, lets the normal policy layer
+select a rank, and pins the request with `X-data-parallel-rank`. Read
+[vLLM Router: Data-Parallel-Aware Routing](dp-aware-routing.md) for the URL
+grammar, the rank-level versus base-level signals, and the P/D
+`remote_dp_rank` handoff.
+
 ## Code-Reading Map
 
 | Layer | Files | Responsibility |

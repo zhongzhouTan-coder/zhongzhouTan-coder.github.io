@@ -57,6 +57,47 @@ generated: 2026-11-18
 | `docs/frameworks/serving/vllm-router/service-discovery-and-igw.md` | k8s-remove | `src/service_discovery.rs` | `remove_worker_from_router` | 567 | 601 |
 | `docs/frameworks/serving/vllm-router/service-discovery-and-igw.md` | vllm-zmq-discovery | `src/routers/http/vllm_service_discovery.rs` | `ServiceRegistry::start_listener` | 170 | 265 |
 | `docs/frameworks/serving/vllm-router/service-discovery-and-igw.md` | pd-discovery-construction | `src/routers/http/vllm_pd_router.rs` | `VllmPDRouter::new` | 3030 | 3071 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-worker | `src/core/worker.rs` | `DPAwareWorker` | 538 | 582 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-worker-rank | `src/core/worker.rs` | `Worker::dp_rank` | 652 | 658 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-worker-prepare | `src/core/worker.rs` | `DPAwareWorker::prepare_request` | 660 | 664 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-worker-endpoint | `src/core/worker.rs` | `DPAwareWorker::endpoint_url` | 666 | 670 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-url-parse | `src/routers/http/dp_utils.rs` | `parse_worker_url` | 181 | 188 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-expand-ranks | `src/routers/http/dp_utils.rs` | `expand_dp_ranks` | 190 | 200 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-startup-expand | `src/routers/http/router.rs` | `Router::new` | 411 | 425 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-expand | `src/routers/http/dp_utils.rs` | `get_dp_aware_workers` | 94 | 120 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-config | `src/config/types.rs` | `RouterConfig::intra_node_data_parallel_size` | 39 | 42 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-dynamic-add | `src/routers/http/router.rs` | `Router::add_worker` | 2340 | 2380 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-discover | `src/routers/http/dp_utils.rs` | `discover_dp_size` | 31 | 77 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-pd-build | `src/routers/http/pd_router.rs` | `build_dp_workers` | 517 | 556 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-pd-add | `src/routers/http/pd_router.rs` | `PdRouterBase::add_server` | 981 | 990 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-registration | `src/routers/http/vllm_service_discovery.rs` | `ServiceRegistry::get_reported_dp_size` | 475 | 486 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-pd-discovery | `src/routers/http/vllm_pd_router.rs` | `VllmPDRouter::discovery_candidates` | 1004 | 1045 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-selection | `src/routers/http/router.rs` | `Router::select_worker_for_model` | 1395 | 1443 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-dispatch | `src/routers/http/router.rs` | `Router::send_typed_request` | 1992 | 2060 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-header | `src/routers/http/dp_utils.rs` | `add_dp_rank_header` | 222 | 229 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-header-ownership | `src/routers/http/router.rs` | `Router::proxy_get_request` | 1302 | 1308 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-pd-prefill-header | `src/routers/http/vllm_pd_router.rs` | `VllmPDRouter::process_vllm_two_stage_request` | 2295 | 2306 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-pd-decode-header | `src/routers/http/vllm_pd_router.rs` | `VllmPDRouter::process_vllm_two_stage_request` | 2480 | 2491 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-pd-transfer | `src/routers/http/vllm_pd_router.rs` | `build_prefill_kv_transfer_params` | 564 | 632 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-pd-decode-transfer | `src/routers/http/vllm_pd_router.rs` | `build_decode_kv_transfer_params` | 641 | 700 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-mooncake | `src/routers/http/vllm_pd_router.rs` | `get_mooncake_info` | 739 | 756 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-health | `src/routers/http/router.rs` | `Router::send_health_check` | 1217 | 1235 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-load | `src/routers/http/router.rs` | `Router::get_worker_load_static` | 2627 | 2645 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-kv-target | `src/policies/kv_aware.rs` | `KvAwarePolicy::target_for_worker` | 1052 | 1065 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-ch-extract | `src/policies/consistent_hash.rs` | `ConsistentHashPolicy::extract_dp_info` | 314 | 326 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-ch-select | `src/policies/consistent_hash.rs` | `ConsistentHashPolicy::select_worker_with_headers` | 328 | 399 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-kv-register | `src/policies/kv_aware.rs` | `KvAwarePolicy::register_worker` | 1947 | 1970 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-igw-manager-add | `src/routers/router_manager.rs` | `RouterManager::add_worker` | 155 | 205 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-igw-discovery-add | `src/service_discovery.rs` | `handle_pod_event` | 489 | 497 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-igw-child-config | `src/routers/http/router.rs` | `Router::new` | 661 | 661 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-igw-dispatch | `src/routers/http/router.rs` | `Router::send_typed_request` | 1992 | 2001 |
+| `docs/frameworks/serving/vllm-router/dp-aware-routing.md` | dp-igw-tests | `tests/rust/test_dp_routing.rs` | `make_regular_config` | 250 | 280 |
+| `docs/frameworks/serving/vllm-router/service-discovery-and-igw.md` | igw-dp-manager-add | `src/routers/router_manager.rs` | `RouterManager::add_worker` | 155 | 205 |
+| `docs/frameworks/serving/vllm-router/service-discovery-and-igw.md` | igw-dp-discovery-add | `src/service_discovery.rs` | `handle_pod_event` | 489 | 497 |
+| `docs/frameworks/serving/vllm-router/service-discovery-and-igw.md` | igw-dp-child-config | `src/routers/http/router.rs` | `Router::new` | 661 | 661 |
+| `docs/frameworks/serving/vllm-router/service-discovery-and-igw.md` | igw-dp-dispatch | `src/routers/http/router.rs` | `Router::send_typed_request` | 1992 | 2001 |
+| `docs/frameworks/serving/vllm-router/service-discovery-and-igw.md` | igw-dp-single-add | `src/routers/http/router.rs` | `Router::add_worker` | 2340 | 2380 |
+| `docs/frameworks/serving/vllm-router/service-discovery-and-igw.md` | igw-dp-tests | `tests/rust/test_dp_routing.rs` | `make_regular_config` | 250 | 280 |
 
 ## Request Round-Trip Evidence
 
