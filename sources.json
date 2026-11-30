@@ -2567,6 +2567,26 @@
         "docs/frameworks/serving/vllm/deepseek/v4.1-hisparse-sm120/index.md"
       ],
       "status": "ingested"
+    },
+    {
+      "id": "github:llm-d/llm-d@490eca1567005ebbe07ca43e464f6aee3ae580e8",
+      "title": "llm-d Codebase",
+      "slug": "llm-d-codebase",
+      "repo_slug": "llm-d",
+      "revision": "490eca1567005ebbe07ca43e464f6aee3ae580e8",
+      "category": "frameworks",
+      "topic_path": "serving/llm-d-router",
+      "kind": "repository",
+      "provider": "github",
+      "repository_url": "https://github.com/llm-d/llm-d",
+      "raw_paths": [
+        "raw/frameworks/serving/llm-d-router/llm-d-codebase--github-490eca156700.md"
+      ],
+      "derived_path": "derived/repo-analysis/frameworks/serving/llm-d-router/llm-d/490eca1567005ebbe07ca43e464f6aee3ae580e8/",
+      "docs_paths": [
+        "docs/frameworks/serving/llm-d-router/index.md"
+      ],
+      "status": "ingested"
     }
   ]
 }

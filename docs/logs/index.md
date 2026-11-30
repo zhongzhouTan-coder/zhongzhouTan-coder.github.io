@@ -37,6 +37,7 @@ updated: 2026-11-18
 - [Frameworks](../frameworks/index.md) — Category overview.
 - [Inference Serving Systems](../frameworks/serving/index.md) — Runtimes, model-specific GPU paths, caches, deployment pipelines, and cross-layer inference optimization.
 - [vLLM Router](../frameworks/serving/vllm-router/index.md) — Repository-backed request routing, P/D coordination, policies, discovery, and resilience.
+- [llm-d Router](../frameworks/serving/llm-d-router/index.md) — Proxy/EPP split, InferencePool discovery, scheduling, flow control, and latency-aware placement.
 - [Compilers and Kernel Frameworks](../frameworks/compilers-kernels/index.md) — GPU and NPU programming stacks.
 - [Programming Languages](../frameworks/languages/index.md) — C++ and Python semantics and runtimes.
 - [Runtime Infrastructure](../frameworks/infrastructure/index.md) — Storage, sandboxing, orchestration, and observability.

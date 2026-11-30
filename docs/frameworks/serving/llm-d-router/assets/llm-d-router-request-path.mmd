@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor Client
+    participant Proxy as L7 Proxy (Gateway or standalone)
+    participant IPP as IPP (optional)
+    participant EPP as EPP
+    participant Sched as Scheduler (Filter → Score → Pick)
+    participant EP as Model Server Endpoint
+
+    Client->>Proxy: OpenAI-compatible request
+    opt Pool-level payload processing
+        Proxy->>IPP: ext_proc request
+        IPP-->>Proxy: Header/body mutations and InferencePool choice
+    end
+    Proxy->>EPP: ext_proc request (FULL_DUPLEX_STREAMED)
+    EPP->>EPP: Parse into InferenceRequest
+    opt Flow Control enabled
+        EPP->>EPP: Enqueue by (FairnessID, Priority)
+        EPP->>EPP: Gate dispatch on saturation detector
+    end
+    EPP->>EPP: Data producers and admitters
+    EPP->>Sched: Schedule(request)
+    Sched->>Sched: Filters → weighted Scorers → Picker
+    Sched-->>EPP: Selected endpoint(s)
+    EPP-->>Proxy: Endpoint address
+    Proxy->>EP: Forward original request
+    EP-->>Proxy: Streamed response
+    Proxy-->>Client: Streamed response
+    Note over EPP,EP: Response hooks observe headers and body for metrics and training

@@ -190,5 +190,11 @@
     "provider": "github",
     "repository_url": "https://github.com/vllm-project/vllm",
     "revision": "9e8b3fb83ed4f3da1ed5376083027b14994939fc"
+  },
+  "llm-d-490eca156700": {
+    "local_checkout": "external-repos/llm-d",
+    "provider": "github",
+    "repository_url": "https://github.com/llm-d/llm-d",
+    "revision": "490eca1567005ebbe07ca43e464f6aee3ae580e8"
   }
 }
