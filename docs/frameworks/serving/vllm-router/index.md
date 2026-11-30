@@ -198,6 +198,10 @@ make D valid.
 
 ## Why the Policy Layer Is Central
 
+[Consistent hash routing](consistent-hash.md) follows the request key into
+the virtual-node ring and explains how typed chat inputs, worker failures,
+and separate prefill/decode pools affect session affinity.
+
 The router exposes one common
 <a class="code-link" href="../../../../external-repos/router/src/policies/mod.rs#L58" data-code-repo="router-aaad26899d00" data-code-path="src/policies/mod.rs" data-code-line="58" data-code-end-line="131"><code>LoadBalancingPolicy</code></a>
 contract for both one-worker and two-stage selection. The policies answer

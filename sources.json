@@ -2523,7 +2523,8 @@
       "docs_paths": [
         "docs/frameworks/serving/vllm-router/index.md",
         "docs/frameworks/serving/vllm-router/service-discovery-and-igw.md",
-        "docs/frameworks/serving/vllm-router/dp-aware-routing.md"
+        "docs/frameworks/serving/vllm-router/dp-aware-routing.md",
+        "docs/frameworks/serving/vllm-router/consistent-hash.md"
       ],
       "status": "ingested"
     },
