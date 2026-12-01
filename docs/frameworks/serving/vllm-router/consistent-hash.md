@@ -6,7 +6,7 @@ confidence: medium
 sources:
   - raw/frameworks/serving/vllm-router/router-codebase--github-aaad26899d00.md
   - derived/repo-analysis/frameworks/serving/vllm-router/router/aaad26899d0052cb62c0998346380db80d54d24a/consistent-hash.md
-updated: 2026-11-30
+updated: 2026-12-01
 code_links: strict
 code_evidence: strict
 ---
@@ -30,7 +30,66 @@ worker URLs. Cache residency and queue depth play no part in its decision,
 so distinct keys can spread across workers while one busy key stays on one
 worker. The client continues to send the conversation history.
 
-## Which key reaches the ring?
+## One HTTP chat request
+
+The [regular request sequence](index.md#one-request-end-to-end) shows the
+client, router, and worker round trip. Here the selected branch is a
+non-streaming `POST /v1/chat/completions` against regular HTTP workers with
+`X-Session-ID: conv-42`, program scheduling disabled, and ordinary
+non-data-parallel dispatch.
+
+![Four lanes for the client, HTTP router, consistent hash policy, and worker. The policy returns an index inside the router process before the HTTP POST.](assets/consistent-hash-request-path.png){:src="../assets/consistent-hash-request-path.png"}
+
+*Figure 1. Regular HTTP chat flow synthesized from Router `aaad26899d00`.
+Read from top to bottom. Step 3 returns an index within the router process.
+Step 4 sends the request across the network. A retry starts selection again
+with the current available pool.* [Editable Draw.io source](assets/consistent-hash-request-path.drawio){:href="../assets/consistent-hash-request-path.drawio"}
+
+1. <a class="code-link" href="../../../../external-repos/router/src/server.rs#L260" data-code-repo="router-aaad26899d00" data-code-path="src/server.rs" data-code-line="260" data-code-end-line="270"><code>v1_chat_completions</code></a>
+   authorizes the typed request and passes the body and headers to
+   <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L2849" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="2849" data-code-end-line="2857"><code>Router::route_chat</code></a>.
+2. The router's <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L1561" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="1561" data-code-end-line="1568"><code>Routing text preparation</code></a>
+   uses the typed chat routing text. On each attempt it
+   <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L1599" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="1599" data-code-end-line="1618"><code>Retry attempt candidate selection</code></a>
+   reads the available pool. Its
+   <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L1360" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="1360" data-code-end-line="1373"><code>headers_to_request_headers</code></a>
+   lowercases header names and keeps values convertible to strings.
+3. The hash policy selects the successor for `header:x-session-id:conv-42`.
+   <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L1435" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="1435" data-code-end-line="1448"><code>Worker index to worker handle</code></a>
+   resolves the returned index against the same candidate slice. The
+   <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L1715" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="1715" data-code-end-line="1771"><code>Selection to dispatch</code></a>
+   passes the selected worker URL to HTTP dispatch. An empty selection
+   returns HTTP 503 for that attempt.
+4. The HTTP path <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L2026" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="2026" data-code-end-line="2037"><code>HTTP JSON request construction</code></a>
+   appends the chat route to the worker URL and
+   <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L2065" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="2065" data-code-end-line="2094"><code>Worker HTTP call</code></a>
+   sends the JSON request. The worker returns an HTTP response.
+5. The router <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L2097" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="2097" data-code-end-line="2127"><code>Buffered HTTP response</code></a>
+   buffers the response bytes and returns them with the upstream status and
+   preserved headers. The <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L1773" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="1773" data-code-end-line="1788"><code>Worker outcome and retry predicate</code></a>
+   records the worker outcome and allows retryable responses to trigger a
+   fresh attempt. The same worker can win again while it remains available.
+   <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L1796" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="1796" data-code-end-line="1808"><code>Final response</code></a>
+   returns the final attempt's response to the chat handler.
+
+The [selection](#inside-step-3-worker-selection) and
+[HTTP dispatch](#inside-step-4-http-dispatch) diagrams expand steps 3 and 4.
+
+## Inside step 3: Worker selection
+
+The hash policy takes the ordered candidate slice, normalized headers, and
+typed chat routing text. The ring and request hash determine a worker URL.
+Resolving that URL against the supplied slice gives the index the HTTP
+router can use.
+
+![Worker selection flow. Candidate URLs feed the ring while request inputs feed the key hash. The successor lookup returns a worker URL, which resolves to an eligible index.](assets/consistent-hash-worker-selection.png){:src="../assets/consistent-hash-worker-selection.png"}
+
+*Figure 2. Worker selection synthesized from Router `aaad26899d00`.
+Follow both inputs into the successor lookup. The example uses made-up
+ring coordinates to show lookup and wraparound.*
+[Editable Draw.io source](assets/consistent-hash-worker-selection.drawio){:href="../assets/consistent-hash-worker-selection.drawio"}
+
+### Which key reaches the ring?
 
 | Priority | Input to the policy | Key |
 |---|---|---|
@@ -61,7 +120,7 @@ and top-level `user` values therefore converge on one worker in a stable
 pool. The table's body-field rules apply when the caller supplies
 JSON-like text containing those fields.
 
-## How membership changes placement
+### How membership changes placement
 
 The <a class="code-link" href="../../../../external-repos/router/src/policies/factory.rs#L68" data-code-repo="router-aaad26899d00" data-code-path="src/policies/factory.rs" data-code-line="68" data-code-end-line="72"><code>PolicyFactory::create_from_config</code></a>
 constructs an empty policy and ignores the configured `virtual_nodes` value.
@@ -101,40 +160,26 @@ uses candidate order. The ring and its last URL list are published under
 separate locks, so concurrent calls with differing candidate lists can
 observe a ring built for a different list before URL resolution.
 
-## One HTTP chat request
+## Inside step 4: HTTP dispatch
 
-The [regular request sequence](index.md#one-request-end-to-end) shows the
-client, router, and worker round trip. Here the selected branch is a
-non-streaming `POST /v1/chat/completions` against regular HTTP workers with
-`X-Session-ID: conv-42`, program scheduling disabled, and ordinary
-non-data-parallel dispatch.
+The router resolves `available[idx]` to a worker handle and passes its URL
+to `send_typed_request`. For this chat request, the builder appends
+`/v1/chat/completions` to the worker URL and serializes the typed body as
+JSON. It then attaches
+<a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L2040" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="2040" data-code-end-line="2052"><code>sanitized request headers</code></a>.
 
-1. <a class="code-link" href="../../../../external-repos/router/src/server.rs#L260" data-code-repo="router-aaad26899d00" data-code-path="src/server.rs" data-code-line="260" data-code-end-line="270"><code>v1_chat_completions</code></a>
-   authorizes the typed request and passes the body and headers to
-   <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L2849" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="2849" data-code-end-line="2857"><code>Router::route_chat</code></a>.
-2. The router's <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L1561" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="1561" data-code-end-line="1568"><code>Routing text preparation</code></a>
-   uses the typed chat routing text. On each attempt it
-   <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L1599" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="1599" data-code-end-line="1618"><code>Retry attempt candidate selection</code></a>
-   reads the available pool. Its
-   <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L1360" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="1360" data-code-end-line="1373"><code>headers_to_request_headers</code></a>
-   lowercases header names and keeps values convertible to strings.
-3. The hash policy selects the successor for `header:x-session-id:conv-42`.
-   <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L1435" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="1435" data-code-end-line="1448"><code>Worker index to worker handle</code></a>
-   resolves the returned index against the same candidate slice. The
-   <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L1715" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="1715" data-code-end-line="1771"><code>Selection to dispatch</code></a>
-   sends the typed request to the chosen URL or returns HTTP 503 if there
-   is no selection.
-4. The HTTP path <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L2026" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="2026" data-code-end-line="2037"><code>HTTP JSON request construction</code></a>
-   appends the chat route to the worker URL and
-   <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L2065" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="2065" data-code-end-line="2094"><code>Worker HTTP call</code></a>
-   sends the JSON request. The worker returns an HTTP response.
-5. The router <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L2097" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="2097" data-code-end-line="2127"><code>Buffered HTTP response</code></a>
-   buffers the response bytes and returns them with the upstream status and
-   preserved headers. The <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L1773" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="1773" data-code-end-line="1788"><code>Worker outcome and retry predicate</code></a>
-   records the worker outcome and allows retryable responses to trigger a
-   fresh attempt. The same worker can win again while it remains available.
-   <a class="code-link" href="../../../../external-repos/router/src/routers/http/router.rs#L1796" data-code-repo="router-aaad26899d00" data-code-path="src/routers/http/router.rs" data-code-line="1796" data-code-end-line="1808"><code>Final response</code></a>
-   returns the final attempt's response to the chat handler.
+![HTTP dispatch flow from the selected index to the worker handle, JSON POST builder, trace preparation, and the reqwest send call that reaches the worker.](assets/consistent-hash-http-dispatch.png){:src="../assets/consistent-hash-http-dispatch.png"}
+
+*Figure 3. HTTP dispatch synthesized from Router `aaad26899d00`. Follow
+the upper row left to right, then the lower row right to left. The worker
+URL becomes the outbound endpoint and the typed chat body becomes JSON.*
+[Editable Draw.io source](assets/consistent-hash-http-dispatch.drawio){:href="../assets/consistent-hash-http-dispatch.drawio"}
+
+<a class="code-link" href="../../../../external-repos/router/src/otel_http.rs#L106" data-code-repo="router-aaad26899d00" data-code-path="src/otel_http.rs" data-code-line="106" data-code-end-line="114"><code>send_client_request</code></a>
+prepares tracing and calls
+<a class="code-link" href="../../../../external-repos/router/src/otel_http.rs#L21" data-code-repo="router-aaad26899d00" data-code-path="src/otel_http.rs" data-code-line="21" data-code-end-line="29"><code>PreparedClientRequest::send</code></a>.
+Its `request.send().await` is where reqwest executes the outbound HTTP
+request.
 
 ## Prefill/decode routing
 

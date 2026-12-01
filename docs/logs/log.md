@@ -516,3 +516,7 @@ updated: 2026-11-26
 ## 2026-11-30
 
 - Added [vLLM Router: Consistent Hash Routing](../frameworks/serving/vllm-router/consistent-hash.md) at medium confidence from Router `aaad26899d00`. Traced chat key extraction, ring membership and fallback, HTTP dispatch and return, and independent prefill/decode policy selection.
+
+## 2026-12-01
+
+- Added editable Draw.io diagrams to [vLLM Router: Consistent Hash Routing](../frameworks/serving/vllm-router/consistent-hash.md), covering the regular HTTP chat round trip, the worker-selection policy, and the outbound reqwest call at Router `aaad26899d00`.

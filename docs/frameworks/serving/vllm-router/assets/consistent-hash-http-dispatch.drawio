@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="consistent-hash-http-dispatch" name="Inside step 4 · send the HTTP request">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1000" pageHeight="390" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="canvas" value="" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#FFFFFF;strokeColor=none;fontColor=#172C45;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="0" y="0" width="1000" height="390" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Inside step 4 · send the HTTP request" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#172C45;fontFamily=Helvetica;fontSize=26;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="24" y="15" width="952" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Ordinary HTTP worker · carry the selected index down to the actual reqwest send call" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#455C76;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="24" y="52" width="952" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="builder_area" value="" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#F5F9FE;strokeColor=#D5E3F2;fontColor=#172C45;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="32" y="93" width="936" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="builder_label" value="src/routers/http/router.rs" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#2467AE;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="42" y="99" width="916" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="index" value="&lt;b&gt;Resolve the index&lt;/b&gt;&lt;br&gt;available[idx] → worker handle" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#F1EBFD;strokeColor=#6445A5;fontColor=#172C45;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="48" y="137" width="262" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="dispatch" value="&lt;b&gt;send_typed_request&lt;/b&gt;&lt;br&gt;Typed body + route + worker URL" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#E8F2FF;strokeColor=#2467AE;fontColor=#172C45;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="368" y="137" width="264" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="builder" value="&lt;b&gt;Build the POST&lt;/b&gt;&lt;br&gt;URL = worker URL + route&lt;br&gt;Serialize typed body as JSON" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#E8F2FF;strokeColor=#2467AE;fontColor=#172C45;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="690" y="137" width="262" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="index_to_dispatch" edge="1" parent="1" source="index" target="dispatch" style="html=1;strokeColor=#647C96;strokeWidth=2;dashed=0;endArrow=block;endFill=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dispatch_to_builder" edge="1" parent="1" source="dispatch" target="builder" style="html=1;strokeColor=#647C96;strokeWidth=2;dashed=0;endArrow=block;endFill=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="send_area" value="" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#F0F8F5;strokeColor=#B7D8CB;fontColor=#172C45;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="346" y="243" width="622" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="send_label" value="src/otel_http.rs" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#13715E;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=right;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="650" y="249" width="306" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="otel" value="&lt;b&gt;send_client_request&lt;/b&gt;&lt;br&gt;Prepare trace propagation" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#E7F5F0;strokeColor=#13715E;fontColor=#172C45;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="690" y="280" width="262" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="network" value="&lt;b&gt;PreparedClientRequest::send&lt;/b&gt;&lt;br&gt;reqwest request.send().await" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#E7F5F0;strokeColor=#13715E;fontColor=#172C45;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="368" y="280" width="264" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="worker_boundary" value="Upstream worker process" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#13715E;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="48" y="247" width="262" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="backend" value="&lt;b&gt;vLLM worker&lt;/b&gt;&lt;br&gt;POST /v1/chat/completions" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#FFFFFF;strokeColor=#13715E;fontColor=#172C45;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="48" y="280" width="262" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="builder_to_otel" edge="1" parent="1" source="builder" target="otel" style="html=1;strokeColor=#13715E;strokeWidth=2;dashed=0;endArrow=block;endFill=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="headers" value="Sanitized headers forwarded" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#455C76;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=right;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="575" y="213" width="235" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="otel_to_network" edge="1" parent="1" source="otel" target="network" style="html=1;strokeColor=#13715E;strokeWidth=2;dashed=0;endArrow=block;endFill=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="network_to_backend" edge="1" parent="1" source="network" target="backend" style="html=1;strokeColor=#13715E;strokeWidth=2;dashed=0;endArrow=block;endFill=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

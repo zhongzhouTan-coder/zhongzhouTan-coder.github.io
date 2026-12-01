@@ -47,6 +47,9 @@ and independent of accelerator type.
 | `docs/frameworks/serving/vllm-router/consistent-hash.md` | typed-dispatch | `src/routers/http/router.rs` | `Selection to dispatch` | 1715 | 1771 |
 | `docs/frameworks/serving/vllm-router/consistent-hash.md` | http-target | `src/routers/http/router.rs` | `HTTP JSON request construction` | 2026 | 2037 |
 | `docs/frameworks/serving/vllm-router/consistent-hash.md` | http-send | `src/routers/http/router.rs` | `Worker HTTP call` | 2065 | 2094 |
+| `docs/frameworks/serving/vllm-router/consistent-hash.md` | http-forward-headers | `src/routers/http/router.rs` | `sanitized request headers` | 2040 | 2052 |
+| `docs/frameworks/serving/vllm-router/consistent-hash.md` | http-client-prepare | `src/otel_http.rs` | `send_client_request` | 106 | 114 |
+| `docs/frameworks/serving/vllm-router/consistent-hash.md` | http-client-send | `src/otel_http.rs` | `PreparedClientRequest::send` | 21 | 29 |
 | `docs/frameworks/serving/vllm-router/consistent-hash.md` | http-return | `src/routers/http/router.rs` | `Buffered HTTP response` | 2097 | 2127 |
 | `docs/frameworks/serving/vllm-router/consistent-hash.md` | worker-outcome | `src/routers/http/router.rs` | `Worker outcome and retry predicate` | 1773 | 1788 |
 | `docs/frameworks/serving/vllm-router/consistent-hash.md` | client-return | `src/routers/http/router.rs` | `Final response` | 1796 | 1808 |
@@ -65,7 +68,8 @@ and independent of accelerator type.
    virtual point, and resolves its owner (key-precedence, header-key,
    policy-selection, ring-build, ring-lookup, resolve-url, healthy-fallback).
 4. The router maps the returned index to a worker and sends its JSON request
-   (selected-worker, typed-dispatch, http-target, http-send).
+   (selected-worker, typed-dispatch, http-target, http-forward-headers,
+   http-send, http-client-prepare, http-client-send).
 5. The worker response becomes a buffered router response and feeds worker
    outcome tracking before the final result is returned
    (http-return, worker-outcome, client-return).

@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="consistent-hash-request-path" name="One chat request through vLLM Router">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1000" pageHeight="540" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="canvas" value="" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#FFFFFF;strokeColor=none;fontColor=#172C45;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="0" y="0" width="1000" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="One chat request through vLLM Router" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#172C45;fontFamily=Helvetica;fontSize=26;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="24" y="15" width="952" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Regular HTTP · buffered response · program scheduling and data parallel dispatch disabled" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#455C76;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="24" y="52" width="952" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="router_band" value="" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#F5F9FE;strokeColor=#D5E3F2;fontColor=#172C45;fontFamily=Helvetica;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="244" y="91" width="524" height="397" as="geometry" />
+        </mxCell>
+        <mxCell id="router_title" value="vLLM Router process" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#2467AE;fontFamily=Helvetica;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="249" y="97" width="514" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="client_rail" edge="1" parent="1" style="html=1;strokeColor=#B3C4D6;strokeWidth=2;dashed=0;endArrow=none;endFill=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="171" as="sourcePoint" />
+            <mxPoint x="110" y="469" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="client" value="Client" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#F3F7FC;strokeColor=#B8C9DC;fontColor=#172C45;fontFamily=Helvetica;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="38" y="128" width="144" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="router_rail" edge="1" parent="1" style="html=1;strokeColor=#B3C4D6;strokeWidth=2;dashed=0;endArrow=none;endFill=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="382" y="171" as="sourcePoint" />
+            <mxPoint x="382" y="469" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="router" value="API handler + HTTP router" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#E8F2FF;strokeColor=#2467AE;fontColor=#2467AE;fontFamily=Helvetica;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="257" y="128" width="250" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="policy_rail" edge="1" parent="1" style="html=1;strokeColor=#B3C4D6;strokeWidth=2;dashed=0;endArrow=none;endFill=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="648" y="171" as="sourcePoint" />
+            <mxPoint x="648" y="469" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="policy" value="Consistent hash policy" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#F1EBFD;strokeColor=#6445A5;fontColor=#6445A5;fontFamily=Helvetica;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="541" y="128" width="214" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="worker_rail" edge="1" parent="1" style="html=1;strokeColor=#B3C4D6;strokeWidth=2;dashed=0;endArrow=none;endFill=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="890" y="171" as="sourcePoint" />
+            <mxPoint x="890" y="469" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="worker" value="vLLM worker" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#E7F5F0;strokeColor=#13715E;fontColor=#13715E;fontFamily=Helvetica;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="814" y="128" width="152" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="ingress" edge="1" parent="1" style="html=1;strokeColor=#2467AE;strokeWidth=2;dashed=0;endArrow=block;endFill=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="209" as="sourcePoint" />
+            <mxPoint x="382" y="209" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ingress_label" value="1  POST /v1/chat/completions" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#2467AE;fontFamily=Helvetica;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="111" y="181" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pool" value="2  Prepare routing text&lt;br&gt;Filter available workers" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#172C45;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=right;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="175" y="218" width="199" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="policy_call" edge="1" parent="1" style="html=1;strokeColor=#6445A5;strokeWidth=2;dashed=0;endArrow=block;endFill=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="382" y="257" as="sourcePoint" />
+            <mxPoint x="648" y="257" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="policy_call_label" value="3  Candidates + routing inputs" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#6445A5;fontFamily=Helvetica;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="383" y="229" width="264" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="policy_result" edge="1" parent="1" style="html=1;strokeColor=#6445A5;strokeWidth=2;dashed=0;endArrow=block;endFill=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="648" y="300" as="sourcePoint" />
+            <mxPoint x="382" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="policy_result_label" value="Selected index" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#6445A5;fontFamily=Helvetica;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="383" y="272" width="264" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="dispatch" edge="1" parent="1" style="html=1;strokeColor=#13715E;strokeWidth=2;dashed=0;endArrow=block;endFill=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="382" y="348" as="sourcePoint" />
+            <mxPoint x="890" y="348" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dispatch_label" value="4  POST JSON to selected worker URL" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#13715E;fontFamily=Helvetica;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="383" y="320" width="506" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="upstream" edge="1" parent="1" style="html=1;strokeColor=#647C96;strokeWidth=2;dashed=1;endArrow=block;endFill=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="890" y="392" as="sourcePoint" />
+            <mxPoint x="382" y="392" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="upstream_label" value="Worker HTTP response" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#647C96;fontFamily=Helvetica;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="383" y="364" width="506" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="retry" value="Buffer response and record outcome&lt;br&gt;Retry if status and budget allow." parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#455C76;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="399" y="402" width="245" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="client_result" edge="1" parent="1" style="html=1;strokeColor=#647C96;strokeWidth=2;dashed=1;endArrow=block;endFill=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="382" y="456" as="sourcePoint" />
+            <mxPoint x="110" y="456" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="client_result_label" value="5  Return final HTTP response" parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#647C96;fontFamily=Helvetica;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="111" y="428" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="Purple marks worker selection. Dashed arrows carry HTTP responses." parent="1" vertex="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#455C76;fontFamily=Helvetica;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;">
+          <mxGeometry x="24" y="500" width="952" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
