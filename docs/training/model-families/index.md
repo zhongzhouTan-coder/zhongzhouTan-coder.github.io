@@ -5,10 +5,11 @@ layout: default
 confidence: high
 sources:
   - ../index.md
-updated: 2026-09-16
+updated: 2026-12-07
 ---
 
 # Model Families
 
 - [DeepSeek](deepseek/index.md) — DeepSeek-V4 and V4.1 training architectures.
 - [Kimi](kimi/index.md) — Kimi Linear and Kimi K3 model reports.
+- [Qwen](qwen/index.md) — Qwen3.8-Flash-Next's GDN/QSA hybrid, Gated Residual, n-gram memory, and stability-driven scaling.

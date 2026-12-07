@@ -6,7 +6,7 @@ confidence: high
 sources:
   - AGENTS.md
   - .github/instructions/logs-maintenance.instructions.md
-updated: 2026-11-18
+updated: 2026-12-07
 ---
 
 # Wiki Index
@@ -55,7 +55,7 @@ updated: 2026-11-18
 - [Training](../training/index.md) — Category overview.
 - [Training Parallelism](../training/parallelism/index.md) — Tensor, pipeline, and sequence parallelism.
 - [Foundation Models](../training/foundation-models/index.md) — GPT and LLaMA papers.
-- [Model Families](../training/model-families/index.md) — DeepSeek and Kimi reports.
+- [Model Families](../training/model-families/index.md) — DeepSeek, Kimi, and Qwen reports.
 - [Efficient Attention Training](../training/efficient-attention/index.md) — Sparse, recurrent, and shared-cache attention.
 - [Model Adaptation](../training/adaptation/index.md) — Fine-tuning, transfer, and agent self-evolution.
 - [Training Architectures](../training/architectures/index.md) — Training-motivated architectural mechanisms.

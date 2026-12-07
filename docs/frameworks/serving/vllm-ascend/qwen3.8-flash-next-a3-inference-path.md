@@ -12,10 +12,12 @@ sources:
   - derived/repo-analysis/frameworks/serving/vllm-ascend/vllm-ascend/adc05909ea0125d058c2c9eb3131e761929f2551/important-files.md
   - raw/frameworks/serving/vllm/vllm-codebase--github-a98247ab4db6.md
   - derived/repo-analysis/frameworks/serving/vllm/vllm/a98247ab4db686ee03c66d5feb3c761e52a2f8ab/important-files.md
-updated: 2026-10-26
+updated: 2026-12-07
 ---
 
 # Qwen3.8-Flash-Next on Atlas A3: vLLM-Ascend Inference Path
+
+**Design rationale:** [Qwen3.8-Flash-Next: Architecture, Efficiency, and Training Stability](../../../training/model-families/qwen/qwen3-8-next/index.md) explains why the model combines GDN, QSA, GR, n-gram memory, and Muon.
 
 **Repository pins.** This reading uses the *open*, unmerged [vLLM-Ascend Qwen3.8 PR #16981](https://github.com/vllm-project/vllm-ascend/pull/16981) at `adc05909ea0125d058c2c9eb3131e761929f2551` and its stated upstream vLLM dependency `a98247ab4db686ee03c66d5feb3c761e52a2f8ab`. Both are clean, detached, local read-only checkouts inspected on 2026-10-26. The earlier Ascend pin `51b0242c0d3be1d3bd59e763a7d78b8553cd45e1` had no Qwen4Exp registration; its <a class="code-link" href="../../../../external-repos/vllm-ascend-51b0242c0d3b/vllm_ascend/models/__init__.py#L4" data-code-repo="vllm-ascend-51b0242c0d3b" data-code-path="vllm_ascend/models/__init__.py" data-code-line="4"><code>model registry</code></a> is included only to explain that history. The [deployment tutorial](https://docs.vllm.ai/projects/ascend/en/main/tutorials/models/Qwen3.8-Flash-Next.html) reports A3 W8A8 with a `v0.26.0rc` image; it does not prove that this later PR head was run end to end.
 

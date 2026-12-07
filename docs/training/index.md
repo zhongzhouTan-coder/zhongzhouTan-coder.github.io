@@ -5,14 +5,14 @@ layout: default
 confidence: high
 sources:
   - logs/index.md
-updated: 2026-09-16
+updated: 2026-12-07
 ---
 
 # Training
 
 - [Training Parallelism](parallelism/index.md) — Tensor, pipeline, sequence, and distributed training methods.
 - [Foundation Models](foundation-models/index.md) — GPT and LLaMA foundation-model papers.
-- [Model Families](model-families/index.md) — DeepSeek and Kimi model reports.
+- [Model Families](model-families/index.md) — DeepSeek, Kimi, and Qwen model reports.
 - [Efficient Attention Training](efficient-attention/index.md) — Sparse, recurrent, sliding-window, and shared-cache attention.
 - [Model Adaptation](adaptation/index.md) — Fine-tuning, transfer, and self-evolving agent methods.
 - [Training Architectures](architectures/index.md) — Architectural mechanisms motivated by training stability and scale.

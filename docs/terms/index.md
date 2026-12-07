@@ -6,7 +6,7 @@ confidence: high
 sources:
   - AGENTS.md
   - .github/instructions/docs-terms.instructions.md
-updated: 2026-11-16
+updated: 2026-12-07
 ---
 
 # Terms Glossary
@@ -24,6 +24,8 @@ Quick-lookup definitions for technical concepts that appear across multiple pape
 - [Microbatch](microbatch.md) — A small chunk of a training batch used to enable pipeline parallelism; the unit of work injected into a pipeline schedule.
 - [Mixture of Experts](mixture-of-experts.md) — Routes each token through a small subset of many expert feed-forward networks to increase total capacity without activating every parameter.
 - [Hyper-Connections](hyper-connections.md) — Widens the residual stream into n parallel streams mixed by learnable mappings; mHC constrains that mixing to a doubly stochastic manifold to keep it trainable at scale.
+- [Muon](muon.md) — Orthogonalizes Nesterov momentum with Newton–Schulz iterations and scales the update by matrix shape instead of per-parameter adaptive state.
+- [N-gram Embeddings](n-gram-embeddings.md) — Lookup tables indexed by short token n-grams that add capacity outside the accelerator with negligible per-token FLOPs.
 - [Scatter/Gather](scatter-gather.md) — A pipeline-boundary optimization that sends different activation shards across slow links, then reconstructs the full tensor on the destination side with fast local collectives.
 - [All-Gather](all-gather.md) — A many-to-many collective that gathers per-rank shards into one full tensor and delivers that complete result to every rank.
 - [All-to-All](all-to-all.md) — A many-to-many collective that scatters each rank's data to all ranks while gathering from all ranks, effectively performing a distributed matrix transpose.
@@ -36,6 +38,7 @@ Quick-lookup definitions for technical concepts that appear across multiple pape
 - [Context Parallelism](context-parallelism.md) — Distributes a long sequence and its KV state across ranks while preserving exact attention.
 - [Chunked KV-Cache Compression](chunked-kv-cache-compression.md) — Summarizes consecutive token windows into fewer cached entries at a fixed stride, with phase-dependent retention.
 - [Cross-Layer Index Reuse](cross-layer-index-reuse.md) — Reuses dynamically selected token or block indices from an anchor sparse-attention layer in subsequent layers.
+- [Gated DeltaNet](gated-delta-networks.md) — Combines data-dependent global decay with a key-targeted delta-rule update in a fixed-size recurrent state.
 - [Gated Retention](gated-retention.md) — Uses learned head-wise decay to carry a fixed-size recurrent key-value state across tokens.
 - [Grouped-Query Attention](grouped-query-attention.md) — Shares each key/value head across a group of query heads to reduce KV-cache and communication cost.
 - [Delta Rule](delta-rule.md) — Corrects an associative memory using the error between its current key-addressed prediction and the target value.

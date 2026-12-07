@@ -6,7 +6,7 @@ confidence: high
 sources:
   - raw/training/efficient-attention/gated-delta-networks-improving-mamba2-with-delta-rule--arxiv-2412.06464.pdf
   - derived/pdf-markdown/training/efficient-attention/gated-delta-networks-improving-mamba2-with-delta-rule.md
-updated: 2026-09-16
+updated: 2026-12-07
 ---
 
 # Gated Delta Networks: Improving Mamba2 with Delta Rule
@@ -19,7 +19,7 @@ updated: 2026-09-16
 
 ## TL;DR
 
-**What:** Gated DeltaNet gives a fixed-size recurrent memory both a fast global reset and a precise key-specific rewrite operation.
+**What:** [Gated DeltaNet](../../../terms/gated-delta-networks.md) gives a fixed-size recurrent memory both a fast global reset and a precise key-specific rewrite operation.
 
 **How:** It multiplies DeltaNet's key-targeted transition by Mamba2-style data-dependent decay, then extends the WY/UT chunkwise formulation so training remains matrix-multiplication friendly.
 

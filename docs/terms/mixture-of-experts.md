@@ -11,6 +11,7 @@ sources:
   - raw/training/model-families/kimi/kimi-linear-expressive-efficient-attention--paper.pdf
   - raw/training/model-families/kimi/k3-technical-report--paper.pdf
   - raw/training/model-families/deepseek/deepseek-v4.1-technical-report--paper.pdf
+  - raw/training/model-families/qwen/qwen3-8-next-architecture--tech-report.pdf
 aliases:
   - MoE
   - sparse expert model
@@ -36,13 +37,14 @@ appears_in:
   - docs/training/model-families/deepseek/deepseek-v4/index.md
   - docs/training/model-families/deepseek/deepseek-v4.1/index.md
   - docs/training/model-families/deepseek/index.md
+  - docs/training/model-families/qwen/qwen3-8-next/index.md
   - docs/training/efficient-attention/minimax-sparse-attention/index.md
   - docs/training/model-families/kimi/index.md
   - docs/training/model-families/kimi/kimi-k3/index.md
   - docs/training/model-families/kimi/kimi-linear/index.md
   - docs/training/architectures/mhc/index.md
   - docs/frameworks/serving/vllm/vllm-context-parallelism.md
-updated: 2026-09-16
+updated: 2026-12-07
 ---
 
 # Mixture of Experts
@@ -71,6 +73,7 @@ MoE introduces routing instability, expert load imbalance, dispatch/combination 
 - [DeepSeek-V2 Multi-Head Latent Attention](../algorithms/attention/variants/deepseek-v2-mla.md) — Uses DeepSeekMoE alongside MLA to reduce active FFN compute.
 - [DeepSeek-V4](../training/model-families/deepseek/deepseek-v4/index.md) — Uses a 1.6T/284B-active MoE model with hybrid compressed attention.
 - [DeepSeek-V4.1-Flash](../training/model-families/deepseek/deepseek-v4.1/index.md) — Uses a 552B multimodal MoE with 8B active parameters during prefill and 16B during decode.
+- [Qwen3.8-Flash-Next](../training/model-families/qwen/qwen3-8-next/index.md) — Uses a 125B/6B sparse MoE and adds a separate 51B n-gram capacity axis off the accelerator.
 - [Kimi Linear](../training/model-families/kimi/kimi-linear/index.md) — Evaluates KDA/MLA hybrid attention on a 48B MoE with 3B active parameters.
 - [Kimi K3](../training/model-families/kimi/kimi-k3/index.md) — Scales to 2.8T total parameters, 104B active, and 896 routed experts per layer.
 - [MiniMax GQA W4A4 Quantization Path](../frameworks/serving/vllm/minimax-gqa-w4a4-quantization-path.md) — Traces quantized sparse-expert execution on GPU and Ascend NPU.

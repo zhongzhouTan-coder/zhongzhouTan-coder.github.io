@@ -8,6 +8,7 @@ category: training
 sources:
   - raw/training/architectures/mhc/mhc-manifold-constrained-hyper-connections--arxiv-2512.24880.pdf
   - raw/training/model-families/deepseek/deepseek-v4.1-technical-report--paper.pdf
+  - raw/training/model-families/qwen/qwen3-8-next-architecture--tech-report.pdf
 aliases:
   - hyper-connection
   - hc
@@ -21,8 +22,9 @@ appears_in:
   - docs/training/model-families/deepseek/deepseek-v4/index.md
   - docs/training/model-families/deepseek/deepseek-v4.1/index.md
   - docs/training/model-families/deepseek/index.md
+  - docs/training/model-families/qwen/qwen3-8-next/index.md
   - docs/training/architectures/mhc/index.md
-updated: 2026-09-16
+updated: 2026-12-07
 ---
 
 # Hyper-Connections
@@ -60,6 +62,7 @@ Each mapping is a sum of a dynamic (input-dependent) term and a static bias term
 - [mHC: Manifold-Constrained Hyper-Connections](../training/architectures/mhc/index.md) — The paper that introduces mHC and analyzes HC's instability.
 - [DeepSeek-V4: Million-Token Context via Hybrid Compressed Attention](../training/model-families/deepseek/deepseek-v4/index.md) — Deploys mHC as the residual mechanism in a 1.6T/284B MoE.
 - [DeepSeek-V4.1-Flash](../training/model-families/deepseek/deepseek-v4.1/index.md) — Uses Single-Pass mHC and Mega-mHC to halve residual activation memory traffic at deployment.
+- [Qwen3.8-Flash-Next](../training/model-families/qwen/qwen3-8-next/index.md) — Introduces Gated Residual, a sibling that widens the stream but spends expressiveness on an elementwise read gate and drops the branch-mixing operator.
 - [DeepSeek](../frameworks/serving/vllm/deepseek/index.md) — DeepSeek model implementation readings that span vLLM and vllm-ascend codebases.
 - [DeepSeek V4 Attention: Code Reading Map](../frameworks/serving/vllm/deepseek/v4-attention-code-reading.md) — A navigable map of the DeepSeek V4 hybrid compressed attention implementation across vLLM (NVIDIA/AMD/XPU) and vllm-ascend.
 - [DeepSeek-V4 Inference on Ascend: The DSA Serving Stack in vllm-ascend](../frameworks/serving/vllm-ascend/deepseek-v4-inference.md) — How vllm-ascend runs DeepSeek-V4 end to end on Ascend NPUs: model override with mHC hyper-connections, hybrid c4/c128 compressor.

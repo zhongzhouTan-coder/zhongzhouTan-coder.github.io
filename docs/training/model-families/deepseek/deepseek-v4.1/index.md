@@ -8,7 +8,7 @@ confidence: high
 sources:
   - raw/training/model-families/deepseek/deepseek-v4.1-technical-report--paper.pdf
   - derived/pdf-markdown/training/model-families/deepseek/deepseek-v4.1-technical-report.md
-updated: 2026-10-17
+updated: 2026-12-07
 ---
 
 # DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression
@@ -200,7 +200,7 @@ The serving system also uses Encoder-Prefill-Decode disaggregation so vision enc
 
 Single-Pass mHC shifts the input-mixing coefficients by one block so residual update, coefficient prediction, input mixing, pre-normalization, and FP8 conversion can be fused by Mega-mHC. The report says this reaches the ideal $(2n+2)d$ activation read/write count and halves the activation traffic of the original multi-kernel implementation.
 
-Engram adds 196B conditional-memory parameters in two modules, with hashed n-gram lookup tables prefetched from host memory. DSpark is a three-block drafter that predicts five draft positions, estimates prefix survival, and chooses verification length from confidence plus profiled engine throughput. Unlike MTP, it is trained after backbone pre-training with the backbone frozen in its dedicated stage.
+Engram adds 196B conditional-memory parameters in two modules, with hashed [n-gram lookup tables](../../../../terms/n-gram-embeddings.md) prefetched from host memory. DSpark is a three-block drafter that predicts five draft positions, estimates prefix survival, and chooses verification length from confidence plus profiled engine throughput. Unlike MTP, it is trained after backbone pre-training with the backbone frozen in its dedicated stage.
 
 **The intuition:** The model spends less memory traffic on residual plumbing, looks up repeated facts instead of recomputing them, and drafts several likely next tokens before asking the full model to verify them.
 

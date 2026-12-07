@@ -520,3 +520,10 @@ updated: 2026-11-26
 ## 2026-12-01
 
 - Added editable Draw.io diagrams to [vLLM Router: Consistent Hash Routing](../frameworks/serving/vllm-router/consistent-hash.md), covering the regular HTTP chat round trip, the worker-selection policy, and the outbound reqwest call at Router `aaad26899d00`.
+
+## 2026-12-07
+
+- Ingested `raw/training/model-families/qwen/qwen3-8-next-architecture--tech-report.pdf` into [Qwen3.8-Flash-Next: Architecture, Efficiency, and Training Stability](../training/model-families/qwen/qwen3-8-next/index.md) at high confidence. Preserved the precise MinerU extraction and six original figures; the page covers the 3:1 GDN/QSA hybrid, compressed micro-block indexer, four-branch Gated Residual, host-resident n-gram memory, Muon/Canzona, and the stability-driven hyperparameter law.
+- Added the [Qwen model-family hub](../training/model-families/qwen/index.md), updated model-family and training navigation, and registered the source in `sources.json`.
+- Added the [Gated DeltaNet](../terms/gated-delta-networks.md), [Muon](../terms/muon.md), and [N-gram Embeddings](../terms/n-gram-embeddings.md) glossary terms; linked Qwen3.8-Flash-Next from the Delta Rule, Hyper-Connections, and Mixture of Experts entries.
+- Cross-linked the new terms from the Gated Delta Networks, Kimi K3, Kimi Linear, DeepSeek-V4, and DeepSeek-V4.1 pages, and added design-rationale links from the two Qwen3.8-Flash-Next inference-path readings.

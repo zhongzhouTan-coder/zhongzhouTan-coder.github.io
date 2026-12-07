@@ -8,7 +8,7 @@ confidence: high
 sources:
   - raw/training/model-families/kimi/k3-technical-report--paper.pdf
   - derived/pdf-markdown/training/model-families/kimi/k3-technical-report.md
-updated: 2026-09-16
+updated: 2026-12-07
 ---
 
 # Kimi K3: Open 3T-Class Frontier Model
@@ -23,7 +23,7 @@ updated: 2026-09-16
 
 **What:** Kimi K3 scales an open native multimodal [Mixture of Experts](../../../../terms/mixture-of-experts.md) model to 2.8T total parameters, 104B activated parameters, 896 routed experts, 16 active routed experts per token, and a 1M-token context window.
 
-**How:** It combines [Kimi Delta Attention](../../../../terms/kimi-delta-attention.md) with periodic Gated MLA, Attention Residuals, Stable LatentMoE, multi-effort RL across general/coding/agentic domains, and infrastructure for balanced expert-parallel training plus persistent million-token rollout state.
+**How:** It combines [Kimi Delta Attention](../../../../terms/kimi-delta-attention.md), a [Gated DeltaNet](../../../../terms/gated-delta-networks.md) descendant, with periodic Gated MLA, Attention Residuals, Stable LatentMoE, multi-effort RL across general/coding/agentic domains, and infrastructure for balanced expert-parallel training plus persistent million-token rollout state.
 
 **The number:** The report claims roughly **2.5× scaling-efficiency improvement** over Kimi K2, ranks Kimi K3 fourth on Artificial Analysis Intelligence Index v4.1 at 57.1, second on Vals Index at 74.7%, and first on WebDev Arena at 1,678 Elo as of July 23, 2026.
 

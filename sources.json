@@ -2588,6 +2588,21 @@
         "docs/frameworks/serving/llm-d-router/index.md"
       ],
       "status": "ingested"
+    },
+    {
+      "id": "paper:qwen3.8-next-architecture",
+      "title": "On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability",
+      "slug": "qwen3-8-next-architecture",
+      "category": "training",
+      "kind": "paper",
+      "source_suffix": "tech-report",
+      "raw_paths": [
+        "raw/training/model-families/qwen/qwen3-8-next-architecture--tech-report.pdf"
+      ],
+      "derived_path": "derived/pdf-markdown/training/model-families/qwen/qwen3-8-next-architecture.md",
+      "docs_path": "docs/training/model-families/qwen/qwen3-8-next/index.md",
+      "status": "ingested",
+      "topic_path": "model-families/qwen"
     }
   ]
 }

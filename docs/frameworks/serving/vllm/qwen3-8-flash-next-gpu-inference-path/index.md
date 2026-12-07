@@ -9,12 +9,14 @@ sources:
   - raw/frameworks/serving/vllm/vllm-codebase--github-fce64bc5c2c9.md
   - derived/repo-analysis/frameworks/serving/vllm/vllm/fce64bc5c2c939a4521bfb9b462c8c74c1c13893/important-files.md
   - derived/repo-analysis/frameworks/serving/vllm/vllm/fce64bc5c2c939a4521bfb9b462c8c74c1c13893/qwen3-8-flash-next-gpu-inference-path.md
-updated: 2026-10-20
+updated: 2026-12-07
 ---
 
 # Qwen3.8-Flash-Next on NVIDIA vLLM: GPU Inference Path
 
 **Model identity:** The public [Qwen3.8-Flash-Next config](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/config.json) currently advertises `Qwen4ExpForConditionalGeneration` and `model_type: qwen4_exp`. In this vLLM pin, the registry maps that architecture to `vllm.models.qwen4_exp` (<a class="code-link" href="../../../../../external-repos/vllm-fce64bc5c2c9/vllm/model_executor/models/registry.py#L609" data-code-repo="vllm-fce64bc5c2c9" data-code-path="vllm/model_executor/models/registry.py" data-code-line="609" data-code-end-line="612"><code>Qwen4Exp architecture registration</code></a>). The linked Hub config is mutable and was not copied into `raw/`.
+
+**Design rationale:** [Qwen3.8-Flash-Next: Architecture, Efficiency, and Training Stability](../../../../training/model-families/qwen/qwen3-8-next/index.md) explains why the model combines GDN, QSA, GR, n-gram memory, and Muon.
 
 **Repository:** `vllm-project/vllm` at commit `fce64bc5c2c939a4521bfb9b462c8c74c1c13893` (GitHub origin, clean detached checkout; inspected 2026-10-20). The selected CUDA package branch imports the NVIDIA model implementation, while ROCm imports its AMD implementation; XPU and TPU raise `NotImplementedError` (<a class="code-link" href="../../../../../external-repos/vllm-fce64bc5c2c9/vllm/models/qwen4_exp/__init__.py#L28" data-code-repo="vllm-fce64bc5c2c9" data-code-path="vllm/models/qwen4_exp/__init__.py" data-code-line="28" data-code-end-line="48"><code>Qwen4Exp platform dispatch</code></a>).
 

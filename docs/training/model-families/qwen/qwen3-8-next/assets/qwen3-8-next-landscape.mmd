@@ -1,0 +1,47 @@
+flowchart TD
+  Full[Full softmax attention] --> SWA[Sliding-window attention]
+  Full --> Hybrid[Hybrid token mixing]
+  SWA --> SWAH[SWA hybrid]
+  SWAH -. loses long-range retrieval .-> GDNMix
+
+  Linear[Linear attention] --> Delta[DeltaNet]
+  Delta --> GDN[Gated DeltaNet]
+  GDN --> GDNMix[GDN hybrid: 3 GDN + 1 global]
+  Hybrid --> GDNMix
+
+  Sparse[Sparse attention] --> DSA[DSA token-level indexer]
+  DSA --> IndexShare[IndexShare / IndexCache cross-layer reuse]
+  DSA --> QSA[Qwen Sparse Attention: micro-block indexer]
+  GDNMix --> QSA
+
+  Res[Single residual stream] --> PreNorm[Pre-norm residual]
+  PreNorm --> Widen[Widen the stream]
+  Widen --> HC[Hyper-Connections / mHC]
+  Widen --> GR[Gated Residual: elementwise read gate, no H_res]
+  PreNorm --> AttnRes[Attention Residual]
+
+  Capacity[Capacity scaling] --> MoE[Mixture of Experts]
+  Capacity --> Ngram[N-gram embedding tables off accelerator]
+
+  AdamW[AdamW] --> Muon[Muon: orthogonalized momentum]
+  Muon --> Canzona[Canzona: shape-aware optimizer partitioning]
+
+  OldHP[Qwen3.5 hyperparameter recipe] --> NewHP[New batch-size and learning-rate law]
+  GR --> Stability[Stability margin]
+  Muon --> Stability
+  Stability --> NewHP
+
+  GDNMix --> Model[Qwen3.8-Flash-Next]
+  QSA --> Model
+  GR --> Model
+  AttnRes -. compared against .-> GR
+  HC -. compared against .-> GR
+  MoE --> Model
+  Ngram --> Model
+  Canzona --> Model
+  NewHP --> Model
+
+  style Model fill:#d5e8d4,stroke:#82b366,stroke-width:3px
+  style GR fill:#fff2cc,stroke:#d6b656
+  style QSA fill:#dae8fc,stroke:#6c8ebf
+  style GDNMix fill:#dae8fc,stroke:#6c8ebf
