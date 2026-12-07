@@ -368,6 +368,7 @@ MSA matches GQA's pretraining quality on a 109B MoE model with native multimodal
 
 ## Go Deeper
 
+- [MiniMax-M4](../../model-families/minimax/minimax-m4/index.md) carries the two-branch design into MSA2 with a shared block selection, finer 16-token blocks, and two-layer lookahead for SSD-backed KV.
 - [MSA inference kernel on GitHub](https://github.com/MiniMax-AI/MSA): Open-source implementation of the exp-free TopK and KV-outer sparse attention kernels.
 - [MiniMax-M3 model on HuggingFace](https://huggingface.co/MiniMaxAI/MiniMax-M3): Production-grade natively multimodal model powered by MSA.
 - [Grouped-Query Attention](../../../algorithms/attention/variants/grouped-query-attention/index.md): The GQA backbone MSA is built on — understand the group structure first.

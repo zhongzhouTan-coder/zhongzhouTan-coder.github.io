@@ -55,7 +55,7 @@ updated: 2026-12-07
 - [Training](../training/index.md) — Category overview.
 - [Training Parallelism](../training/parallelism/index.md) — Tensor, pipeline, and sequence parallelism.
 - [Foundation Models](../training/foundation-models/index.md) — GPT and LLaMA papers.
-- [Model Families](../training/model-families/index.md) — DeepSeek, Kimi, and Qwen reports.
+- [Model Families](../training/model-families/index.md) — DeepSeek, Kimi, MiniMax, and Qwen reports.
 - [Efficient Attention Training](../training/efficient-attention/index.md) — Sparse, recurrent, and shared-cache attention.
 - [Model Adaptation](../training/adaptation/index.md) — Fine-tuning, transfer, and agent self-evolution.
 - [Training Architectures](../training/architectures/index.md) — Training-motivated architectural mechanisms.

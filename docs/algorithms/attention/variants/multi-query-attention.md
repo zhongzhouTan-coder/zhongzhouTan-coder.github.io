@@ -17,7 +17,7 @@ updated: 2026-09-16
 **Authors:** Noam Shazeer (Google)
 **arXiv:** 1911.02150 - November 7, 2019
 
-**Related pages:** [The Transformer](../../foundations/transformer.md) · [Collaborative Multi-Head Attention](collaborative-attention.md) · [Grouped-Query Attention in Llama 2](index.md) · [DeepSeek-V2 Multi-Head Latent Attention](deepseek-v2-mla.md) · [Algorithms Index](../../index.md)
+**Related pages:** [Multi-Query Attention glossary](../../../terms/multi-query-attention.md) · [The Transformer](../../foundations/transformer.md) · [Collaborative Multi-Head Attention](collaborative-attention.md) · [Grouped-Query Attention in Llama 2](index.md) · [DeepSeek-V2 Multi-Head Latent Attention](deepseek-v2-mla.md) · [Algorithms Index](../../index.md)
 
 ## TL;DR
 

@@ -9,10 +9,12 @@ sources:
   - raw/training/model-families/deepseek/deepseek-v4--paper.pdf
   - raw/training/model-families/kimi/k3-technical-report--paper.pdf
   - raw/training/model-families/qwen/qwen3-8-next-architecture--tech-report.pdf
+  - raw/training/model-families/minimax/minimax-m4--tech-report.pdf
 aliases:
   - Muon optimizer
   - orthogonalized momentum optimizer
 appears_in:
+  - docs/training/model-families/minimax/minimax-m4/index.md
   - docs/training/model-families/deepseek/deepseek-v4/index.md
   - docs/training/model-families/qwen/qwen3-8-next/index.md
 updated: 2026-12-07
@@ -57,6 +59,7 @@ Muon is not applied to every parameter. Input embeddings, the output head, the M
 
 - [DeepSeek-V4](../training/model-families/deepseek/deepseek-v4/index.md) — Uses Muon for most parameters with hybrid Newton–Schulz iterations.
 - [Qwen3.8-Flash-Next](../training/model-families/qwen/qwen3-8-next/index.md) — Applies Muon to linear maps, splits fused parameters, and uses Canzona for shape-aware partitioning.
+- [MiniMax-M4](../training/model-families/minimax/minimax-m4/index.md) — Measures the effect of lower Muon momentum on optimization stability during asynchronous on-policy distillation.
 
 ## Related Terms
 

@@ -210,7 +210,7 @@ Engram adds 196B conditional-memory parameters in two modules, with hashed [n-gr
 
 ### Data and reasoning effort: scale the workflow, then expose the trade-off
 
-**What it does:** The report uses standard SFT, RL, and on-policy distillation, but scales synthesized tasks, environments, asynchronous rollouts, and a scalar reasoning-effort condition.
+**What it does:** The report uses standard SFT, RL, and [on-policy distillation](../../../../terms/on-policy-distillation.md), but scales synthesized tasks, environments, asynchronous rollouts, and a scalar reasoning-effort condition.
 
 **Why it matters:** A compressed model still needs training data that teaches it to use long context, multimodal inputs, tools, and different agent scaffolds. The report attributes post-training gains mainly to data and environment engineering rather than a new RL algorithm.
 

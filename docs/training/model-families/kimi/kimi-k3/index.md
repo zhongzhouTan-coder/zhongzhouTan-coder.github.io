@@ -136,7 +136,7 @@ Kimi K3 notation mixes architecture, MoE routing, RL, and distributed-training s
 
 ### Multi-Effort Agentic RL
 
-**What it does:** Trains domain-specialized policies for general tasks, general agents, and coding agents at low, high, and max reasoning effort, then consolidates them through Multi-Teacher On-Policy Distillation.
+**What it does:** Trains domain-specialized policies for general tasks, general agents, and coding agents at low, high, and max reasoning effort, then consolidates them through multi-teacher [on-policy distillation](../../../../terms/on-policy-distillation.md).
 
 **Why it matters:** The report frames frontier models as systems that can reason, act, observe, verify, and resume over hundreds or thousands of tool calls. A single SFT policy is not enough for that regime.
 

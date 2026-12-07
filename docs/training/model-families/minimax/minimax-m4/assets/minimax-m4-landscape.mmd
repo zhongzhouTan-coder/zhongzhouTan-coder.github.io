@@ -1,0 +1,10 @@
+flowchart LR
+  GQA["Grouped-query attention"] --> MSA["MSA in MiniMax-M3"]
+  MSA --> MSA2["MSA2 in MiniMax-M4"]
+  MQA["Multi-query attention"] --> MSA2
+  Compress["DeepSeek-V4-style compressed indexing"] --> MSA2
+  MSA2 --> Storage["MFlashKV SSD-backed serving"]
+  Sparse["Selective KV offloading"] --> Storage
+  Distill["On-policy distillation"] --> Specialists["Domain RL and multi-teacher distillation"]
+  Specialists --> M4["MiniMax-M4"]
+  MSA2 --> M4

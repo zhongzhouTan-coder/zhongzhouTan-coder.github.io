@@ -2603,6 +2603,21 @@
       "docs_path": "docs/training/model-families/qwen/qwen3-8-next/index.md",
       "status": "ingested",
       "topic_path": "model-families/qwen"
+    },
+    {
+      "id": "paper:minimax-m4",
+      "title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
+      "slug": "minimax-m4",
+      "category": "training",
+      "kind": "paper",
+      "source_suffix": "tech-report",
+      "raw_paths": [
+        "raw/training/model-families/minimax/minimax-m4--tech-report.pdf"
+      ],
+      "derived_path": "derived/pdf-markdown/training/model-families/minimax/minimax-m4/minimax-m4.md",
+      "docs_path": "docs/training/model-families/minimax/minimax-m4/index.md",
+      "status": "ingested",
+      "topic_path": "model-families/minimax"
     }
   ]
 }
