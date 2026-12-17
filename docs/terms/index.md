@@ -6,7 +6,7 @@ confidence: high
 sources:
   - AGENTS.md
   - .github/instructions/docs-terms.instructions.md
-updated: 2026-12-07
+updated: 2026-12-17
 ---
 
 # Terms Glossary
@@ -57,6 +57,7 @@ Quick-lookup definitions for technical concepts that appear across multiple pape
 - [Looped Transformers](looped-transformers.md) — Reuse one block's parameters across repeated applications to gain effective computational depth without adding parameters.
 - [Matrix Tiling](matrix-tiling.md) — Blocking a GEMM (or any kernel) into tiles that fit on-chip SRAM and registers so operands are loaded from global memory few times and reused many times.
 - [Outer Product](outer-product.md) — A rank-1 matrix u vᵀ formed from two vectors; GEMM can be computed by accumulating outer products of columns of A with rows of B.
+- [Overthinking](overthinking.md) — A reasoning-model failure mode where the model reaches an intermediate answer but keeps branching instead of committing.
 - [Perplexity](perplexity.md) — The exponential of a causal language model's average next-token negative log likelihood on a specified tokenized corpus.
 - [Ring Attention](ring-attention.md) — Circulates query or KV blocks around a rank ring and merges partial softmax results into exact attention.
 - [Sliding-Window Attention](sliding-window-attention.md) — Restricts causal attention to a fixed number of recent tokens so per-layer KV state stays bounded.

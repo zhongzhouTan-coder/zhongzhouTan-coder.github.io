@@ -6,7 +6,7 @@ confidence: high
 sources:
   - AGENTS.md
   - .github/instructions/logs-maintenance.instructions.md
-updated: 2026-11-26
+updated: 2026-12-17
 ---
 
 # Wiki Log
@@ -529,3 +529,9 @@ updated: 2026-11-26
 - Cross-linked the new terms from the Gated Delta Networks, Kimi K3, Kimi Linear, DeepSeek-V4, and DeepSeek-V4.1 pages, and added design-rationale links from the two Qwen3.8-Flash-Next inference-path readings.
 - Ingested `raw/training/model-families/minimax/minimax-m4--tech-report.pdf` into [MiniMax-M4](../training/model-families/minimax/minimax-m4/index.md) at medium confidence. Preserved the precise MinerU extraction and four original figures or panels. The insight traces MSA2's SSD lookahead and staged multi-teacher distillation, and records the serving and benchmark comparison limits.
 - Added the MiniMax model-family hub and glossary entries for Multi-Query Attention and On-Policy Distillation. Linked the M4 report from MiniMax Sparse Attention and curated it under KV Cache Offloading and Muon.
+
+## 2026-12-17
+
+- Ingested `raw/hardware/numerics/quantization/quantized-reasoning-models-overthinking--arxiv-2606.00206v1.pdf` into [Quantized Reasoning Models Think They Need to Think Longer, but They Do Not](../hardware/numerics/quantization/quantized-reasoning-models-overthinking/index.md) at high confidence. Preserved the precise MinerU extraction and nine original figures; the page covers PTQ-induced overthinking, token-level KL and entropy analysis, error categories, and the training-free 50-marker logit penalty.
+- Added the [Overthinking](../terms/overthinking.md) glossary term, linked it from the new page and `docs/terms/index.md`, and added the new page to the Post-Training Quantization glossary entry.
+- Updated the quantization hub/navigation and registered the source in `sources.json`.

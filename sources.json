@@ -2618,6 +2618,20 @@
       "docs_path": "docs/training/model-families/minimax/minimax-m4/index.md",
       "status": "ingested",
       "topic_path": "model-families/minimax"
+    },
+    {
+      "id": "arxiv:2606.00206v1",
+      "title": "Quantized Reasoning Models Think They Need to Think Longer, but They Do Not",
+      "slug": "quantized-reasoning-models-overthinking",
+      "category": "hardware",
+      "kind": "paper",
+      "raw_paths": [
+        "raw/hardware/numerics/quantization/quantized-reasoning-models-overthinking--arxiv-2606.00206v1.pdf"
+      ],
+      "derived_path": "derived/pdf-markdown/hardware/numerics/quantization/quantized-reasoning-models-overthinking/quantized-reasoning-models-overthinking.md",
+      "docs_path": "docs/hardware/numerics/quantization/quantized-reasoning-models-overthinking/index.md",
+      "status": "ingested",
+      "topic_path": "numerics/quantization"
     }
   ]
 }

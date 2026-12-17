@@ -1,0 +1,25 @@
+flowchart TD
+    subgraph PTQ["PTQ methods studied"]
+        GPTQ["GPTQ<br/>second-order weight-only"]
+        AWQ["AWQ<br/>activation-aware weight-only"]
+        FQ["FlatQuant<br/>W4A4KV4 / W8A8KV8"]
+    end
+
+    subgraph OT["Reasoning-efficiency context"]
+        O1["Overthinking studies<br/>Chen et al. 2024; Pipis et al. 2025"]
+        O2["Training or sample-time mitigation<br/>self-braking, early exit, shortest chain"]
+        O3["Quantized-reasoning studies<br/>accuracy drop + longer CoT"]
+    end
+
+    DIAG["This paper: token-level KL diagnosis<br/>quantization noise amplifies high-entropy branching tokens"]
+    PEN["Training-free logit penalty on 50 overthinking markers"]
+    FRONT["Better accuracy–reasoning-cost Pareto frontier"]
+
+    GPTQ --> DIAG
+    AWQ --> DIAG
+    FQ --> DIAG
+    O1 --> DIAG
+    O3 --> DIAG
+    O2 -. "training-free alternative" .-> PEN
+    DIAG --> PEN
+    PEN --> FRONT

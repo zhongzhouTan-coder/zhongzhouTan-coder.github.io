@@ -18,7 +18,8 @@ appears_in:
   - docs/hardware/numerics/quantization/flatquant/index.md
   - docs/hardware/numerics/quantization/quarot/index.md
   - docs/hardware/numerics/quantization/hif4/index.md
-updated: 2026-09-16
+  - docs/hardware/numerics/quantization/quantized-reasoning-models-overthinking/index.md
+updated: 2026-12-17
 ---
 
 # Post-Training Quantization
@@ -51,6 +52,7 @@ PTQ is inexpensive relative to retraining, yet it has less freedom to recover fr
 - [FlatQuant](../hardware/numerics/quantization/flatquant/index.md) — Learns affine transformations, scaling, and clipping for accurate weight-and-activation PTQ.
 - [QuaRot](../hardware/numerics/quantization/quarot/index.md) — Rotates activations to remove outliers so plain 4-bit weight-and-activation PTQ works end to end.
 - [HiFloat4 (HiF4)](../hardware/numerics/quantization/hif4/index.md) — Compares direct-cast HiF4 with NVFP4 and adapts GPTQ as HiGPTQ for further accuracy recovery.
+- [Quantized Reasoning Models Think They Need to Think Longer, but They Do Not](../hardware/numerics/quantization/quantized-reasoning-models-overthinking/index.md) — Shows aggressive PTQ increasing overthinking errors and tests a training-free logit penalty on branching markers.
 
 ## Related Terms
 
